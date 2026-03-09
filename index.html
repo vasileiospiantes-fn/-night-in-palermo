@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Night in Palermo</title>
+  <meta name="theme-color" content="#0b132b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <header class="app-bar">
+    <h1>Night in Palermo</h1>
+    <button id="installBtn" hidden>Εγκατάσταση</button>
+  </header>
+
+  <main class="container">
+    <!-- STEP 1: Players -->
+    <section id="playersSetup">
+      <h2>1) Παίκτες</h2>
+      <div class="row">
+        <input id="newPlayer" type="text" placeholder="Όνομα παίκτη">
+        <button id="addPlayer" class="secondary">Προσθήκη</button>
+      </div>
+      <ul id="playersList" class="pill-list"></ul>
+      <div class="hint">Στόχος: 6–16 παίκτες για καλύτερη ροή.</div>
+      <button id="toRoles" class="primary">Συνέχεια → Ρόλοι</button>
+    </section>
+
+    <!-- STEP 2: Roles config -->
+    <section id="rolesSetup" hidden>
+      <h2>2) Ρόλοι & Αναλογίες</h2>
+      <p class="hint">Διάλεξε πόσους από κάθε ειδικό ρόλο θέλεις. Οι υπόλοιποι συμπληρώνονται με Πολίτες (αν είναι ενεργό).</p>
+      <div id="roleConfig" class="grid"></div>
+
+      <div class="auto-fill">
+        <label><input type="checkbox" id="autoFillCitizens" checked> Συμπλήρωσε αυτόματα τους υπόλοιπους με Πολίτες</label>
+      </div>
+      <div class="summary">
+        <span>Σύνολο παικτών: <strong id="sumPlayers">0</strong></span>
+        <span>Ρόλοι που όρισες: <strong id="sumRoles">0</strong></span>
+        <span>Υπόλοιπο → Πολίτες: <strong id="sumRemain">0</strong></span>
+      </div>
+      <button id="assignRoles" class="primary">Ανάθεση & Αποκάλυψη</button>
+      <button id="backToPlayers" class="secondary">← Πίσω</button>
+    </section>
+
+    <!-- STEP 3: Reveal (pass-the-phone) -->
+    <section id="reveal" hidden>
+      <h2>3) Μοίρασε το κινητό</h2>
+      <p id="revealTip">Ο <strong id="currentPlayerName"></strong> πατάει “ΔΕΙΞΕ ΡΟΛΟ”, βλέπει κρυφά, και μετά “ΚΡΥΨΕ/ΕΠΟΜΕΝΟΣ”.</p>
+
+      <div class="reveal-card">
+        <button id="showRoleBtn" class="primary">ΔΕΙΞΕ ΡΟΛΟ</button>
+        <div id="roleCard" class="card hidden">
+          <img id="roleImg" alt="">
+          <h3 id="roleName"></h3>
+          <p id="roleDesc"></p>
+          <div class="row" style="justify-content:center;gap:12px">
+            <button id="infoRoleBtn" class="secondary">ⓘ Info</button>
+            <button id="hideRoleBtn" class="secondary">ΚΡΥΨΕ / ΕΠΟΜΕΝΟΣ ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress">Παίκτης <span id="revealIndex">1</span>/<span id="revealTotal">0</span></div>
+      <button id="startGameBtn" class="primary" hidden>Οδηγίες 1ης Νύχτας →</button>
+    </section>
+
+    <!-- STEP 3.5: First Night Guidance -->
+    <section id="firstNight" hidden>
+      <h2>4) Οδηγίες 1ης Νύχτας</h2>
+      <ol id="firstNightList" class="list"></ol>
+      <button id="goToGameBtn" class="primary">Πάμε στο παιχνίδι</button>
+    </section>
+
+    <!-- STEP 4: Phases (light MVP) -->
+    <section id="phases" hidden>
+      <h2 id="phaseTitle">Νύχτα</h2>
+      <p id="phaseTip">Διαχειρίσου τις φάσεις. (Η λογική ρόλων είναι περιγραφική στο MVP)</p>
+      <div class="timer">
+        <span id="timerDisplay">01:00</span>
+        <button id="timerStart">▶</button>
+        <button id="timerReset">↺</button>
+      </div>
+      <div class="phase-actions">
+        <button id="toNight" class="secondary">Νύχτα</button>
+        <button id="toDay" class="secondary">Ημέρα</button>
+        <button id="toVote" class="secondary">Ψηφοφορία</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- INFO MODAL -->
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="infoTitle">Ρόλος</h3>
+        <button id="infoClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="infoImg" alt="" />
+        <p id="infoText"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="privacy.html" style="color:#9fb3c8">Πολιτική Απορρήτου</a>
+  </footer>
+
+  <script type="module" src="roles.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

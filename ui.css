@@ -1,0 +1,42 @@
+:root { --bg:#0b132b; --card:#1c2541; --accent:#5bc0be; --fg:#fff; --muted:#9fb3c8; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;background:var(--bg);color:var(--fg)}
+.app-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#121a34;position:sticky;top:0;z-index:10}
+.container{padding:16px;max-width:860px;margin:0 auto}
+h1,h2{margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+input[type="text"]{flex:1;padding:10px;border-radius:10px;border:1px solid #2b355a;background:#0f1730;color:var(--fg)}
+.primary{background:var(--accent);color:#032b2b;border:none;padding:12px 16px;border-radius:10px;font-weight:700}
+.secondary{background:#243b55;color:#cde;border:none;padding:10px 14px;border-radius:10px}
+.pill-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pill-list li{background:#1a2445;border:1px solid #2c3c6a;border-radius:999px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.pill-list button{background:transparent;border:none;color:#ff9aa2;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.role-box{background:#141e3a;border:1px solid #2c3c6a;border-radius:12px;padding:10px}
+.role-box h3{margin:0 0 6px 0; display:flex; align-items:center; justify-content:space-between}
+.role-box .row{justify-content:space-between}
+.hint{color:var(--muted);margin-top:6px}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;color:#cfe}
+.auto-fill{margin:8px 0}
+.reveal-card{text-align:center;margin:18px 0}
+.card{background:var(--card);padding:16px;border-radius:14px;text-align:center;margin:12px 0}
+.card img{width:120px;height:120px;object-fit:contain}
+.hidden{display:none}
+.timer{display:flex;align-items:center;gap:10px;font-size:20px;margin:12px 0}
+#timerDisplay{font-variant-numeric:tabular-nums;background:#111a36;padding:8px 12px;border-radius:8px}
+.phase-actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;padding:24px;opacity:.85}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.modal.hidden{display:none}
+.modal-content{background:#0f1730;border:1px solid #2c3c6a;border-radius:12px;width:min(620px,92vw);max-height:86vh;overflow:auto}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #2c3c6a}
+.modal-body{padding:16px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:flex-start}
+.modal-body img{width:96px;height:96px;object-fit:contain}
+.info-btn{margin-left:8px;background:#243b55;border:none;color:#cde;border-radius:8px;padding:4px 8px;cursor:pointer}
+
+/* First night list */
+.list{display:flex;flex-direction:column;gap:10px}
+.list li{background:#121a34;border:1px solid #2c3c6a;border-radius:10px;padding:10px}
