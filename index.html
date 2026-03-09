@@ -4,10 +4,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Night in Palermo</title>
-  <meta name="theme-color" content="#0b132b">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="ui.css">
+  <meta name="theme-color" content="#0b132b" />
+
+  <!-- Manifest + CSS -->
+  <link rel="manifest" href="ss
+
+  <!-- ===================================================== -->
+  <!-- 1) FREE GDPR COOKIE CONSENT (works on vercel.app FREE) -->
+  <!-- ===================================================== -->
+  <link rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      window.cookieconsent.initialise({
+        palette: {
+          popup: { background: "#0b132b" },
+          button: { background: "#5bc0be" },
+        },
+        theme: "classic",
+        content: {
+          message: "Χρησιμοποιούμε cookies για λειτουργίες και διαφημίσεις.",
+          dismiss: "OK",
+          link: "Περισσότερα",
+          href: "/privacy.html",
+        },
+      });
+    });
+  </script>
+
+  <!-- ===================================================== -->
+  <!-- 2) GOOGLE ADSENSE SCRIPT (YOUR ID INCLUDED)           -->
+  <!-- ===================================================== -->
+  <script async 
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3811283607193501"
+    crossorigin="anonymous">
+  </script>
+  <!-- END OF ADSENSE -->
+
 </head>
+
 <body>
   <header class="app-bar">
     <h1>Night in Palermo</h1>
@@ -15,11 +52,12 @@
   </header>
 
   <main class="container">
+
     <!-- STEP 1: Players -->
     <section id="playersSetup">
       <h2>1) Παίκτες</h2>
       <div class="row">
-        <input id="newPlayer" type="text" placeholder="Όνομα παίκτη">
+        <input id="newPlayer" type="text" placeholder="Όνομα παίκτη" />
         <button id="addPlayer" class="secondary">Προσθήκη</button>
       </div>
       <ul id="playersList" class="pill-list"></ul>
@@ -30,11 +68,14 @@
     <!-- STEP 2: Roles config -->
     <section id="rolesSetup" hidden>
       <h2>2) Ρόλοι & Αναλογίες</h2>
-      <p class="hint">Διάλεξε πόσους από κάθε ειδικό ρόλο θέλεις. Οι υπόλοιποι συμπληρώνονται με Πολίτες (αν είναι ενεργό).</p>
+      <p class="hint">
+        Διάλεξε πόσους από κάθε ειδικό ρόλο θέλεις. Οι υπόλοιποι συμπληρώνονται με Πολίτες (αν είναι ενεργό).
+      </p>
       <div id="roleConfig" class="grid"></div>
 
       <div class="auto-fill">
-        <label><input type="checkbox" id="autoFillCitizens" checked> Συμπλήρωσε αυτόματα τους υπόλοιπους με Πολίτες</label>
+        <label><input type="checkbox" id="autoFillCitizens" checked />
+          Συμπλήρωσε αυτόματα τους υπόλοιπους με Πολίτες</label>
       </div>
       <div class="summary">
         <span>Σύνολο παικτών: <strong id="sumPlayers">0</strong></span>
@@ -45,15 +86,17 @@
       <button id="backToPlayers" class="secondary">← Πίσω</button>
     </section>
 
-    <!-- STEP 3: Reveal (pass-the-phone) -->
+    <!-- STEP 3: Reveal -->
     <section id="reveal" hidden>
       <h2>3) Μοίρασε το κινητό</h2>
-      <p id="revealTip">Ο <strong id="currentPlayerName"></strong> πατάει “ΔΕΙΞΕ ΡΟΛΟ”, βλέπει κρυφά, και μετά “ΚΡΥΨΕ/ΕΠΟΜΕΝΟΣ”.</p>
+      <p id="revealTip">
+        Ο <strong id="currentPlayerName"></strong> πατάει “ΔΕΙΞΕ ΡΟΛΟ”, βλέπει κρυφά, και μετά “ΚΡΥΨΕ/ΕΠΟΜΕΝΟΣ”.
+      </p>
 
       <div class="reveal-card">
         <button id="showRoleBtn" class="primary">ΔΕΙΞΕ ΡΟΛΟ</button>
         <div id="roleCard" class="card hidden">
-          <img id="roleImg" alt="">
+          <img id="roleImg" alt="" />
           <h3 id="roleName"></h3>
           <p id="roleDesc"></p>
           <div class="row" style="justify-content:center;gap:12px">
@@ -63,7 +106,9 @@
         </div>
       </div>
 
-      <div class="progress">Παίκτης <span id="revealIndex">1</span>/<span id="revealTotal">0</span></div>
+      <div class="progress">
+        Παίκτης <span id="revealIndex">1</span>/<span id="revealTotal">0</span>
+      </div>
       <button id="startGameBtn" class="primary" hidden>Οδηγίες 1ης Νύχτας →</button>
     </section>
 
@@ -74,7 +119,7 @@
       <button id="goToGameBtn" class="primary">Πάμε στο παιχνίδι</button>
     </section>
 
-    <!-- STEP 4: Phases (light MVP) -->
+    <!-- STEP 4: Phases -->
     <section id="phases" hidden>
       <h2 id="phaseTitle">Νύχτα</h2>
       <p id="phaseTip">Διαχειρίσου τις φάσεις. (Η λογική ρόλων είναι περιγραφική στο MVP)</p>
@@ -89,6 +134,7 @@
         <button id="toVote" class="secondary">Ψηφοφορία</button>
       </div>
     </section>
+
   </main>
 
   <!-- INFO MODAL -->
@@ -111,5 +157,6 @@
 
   <script type="module" src="roles.js"></script>
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
